@@ -54,7 +54,7 @@ export default function LandingPage() {
 			icon: Upload,
 			title: "Upload Certificate",
 			description: "User uploads certificate for verification",
-			details: "PDF processed, metadata extracted, hash generated",
+			details: "PDF/Image processed, metadata extracted, hash generated",
 			duration: 2000,
 			color: "blue",
 		},
@@ -62,18 +62,18 @@ export default function LandingPage() {
 			icon: Search,
 			title: "Blockchain Check",
 			description: "System searches blockchain for certificate hash",
-			details: "Querying distributed ledger across 15,000+ nodes",
+			details: "Querying distributed ledger across multiple nodes",
 			duration: 1500,
 			color: "purple",
 		},
-		{
-			icon: Cpu,
-			title: "AI Analysis",
-			description: "If not found, AI analyzes document authenticity",
-			details: "Deep learning model analyzes 247 authenticity markers",
-			duration: 2500,
-			color: "green",
-		},
+		// {
+		// 	icon: Cpu,
+		// 	title: "AI Analysis",
+		// 	description: "If not found, AI analyzes document authenticity",
+		// 	details: "Deep learning model analyzes 247 authenticity markers",
+		// 	duration: 2500,
+		// 	color: "green",
+		// },
 		{
 			icon: FileCheck,
 			title: "Instant Result",
@@ -333,7 +333,7 @@ export default function LandingPage() {
 						<div className="flex items-center space-x-2">
 							<Star className="h-5 w-5 text-amber-500" />
 							<span className="text-sm">
-								Trusted by 500+ institutions
+								Trusted by institutions
 							</span>
 						</div>
 						<div className="flex items-center space-x-2">
@@ -384,7 +384,7 @@ export default function LandingPage() {
 					</div>
 
 					<div className="relative">
-						<div className="grid grid-cols-1 lg:grid-cols-4 gap-6 mb-12">
+						<div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-12">
 							{workflowSteps.map((step, index) => {
 								const Icon = step.icon
 								const isActive = currentStep === index
@@ -477,7 +477,7 @@ export default function LandingPage() {
 										</div>
 
 										{index < workflowSteps.length - 1 && (
-											<div className="hidden lg:block absolute top-1/2 -right-3 w-6 h-1 bg-slate-200 rounded-full z-0">
+											<div className="hidden lg:block absolute top-1/2 left-full w-6 h-1 bg-slate-200 rounded-full z-0">
 												<div
 													className={`
                           h-full rounded-full transition-all duration-1000 relative overflow-hidden

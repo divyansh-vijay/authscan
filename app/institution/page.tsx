@@ -415,7 +415,11 @@ export default function InstitutionPortal() {
 				body: JSON.stringify(formState),
 			})
 			if (!response.ok) throw new Error("Failed to issue certificate")
-			alert("Certificate issued successfully!")
+			const data = await response.json()
+			alert(
+				"Certificate issued successfully! with certId " +
+					data.certificateId
+			)
 			setFormState({
 				studentName: "",
 				courseName: "",
@@ -833,7 +837,7 @@ export default function InstitutionPortal() {
 											/>
 										</div>
 										<div className="flex flex-col gap-2">
-											<Label htmlFor="insstitutionName">
+											<Label htmlFor="institution">
 												Institution Name
 											</Label>
 											<Input
@@ -843,8 +847,51 @@ export default function InstitutionPortal() {
 												required
 											/>
 										</div>
+										<div className="flex flex-col gap-2">
+											<Label htmlFor="marksorgrade">
+												Marks and Grade
+											</Label>
+											<Input
+												id="marksorgrade"
+												value={formState.marksorgrade}
+												onChange={handleFormChange}
+												required
+											/>
+										</div>
+										<div className="flex flex-col gap-2">
+											<Label htmlFor="motherName">
+												Mother Name
+											</Label>
+											<Input
+												id="motherName"
+												value={formState.motherName}
+												onChange={handleFormChange}
+												required
+											/>
+										</div>
+										<div className="flex flex-col gap-2">
+											<Label htmlFor="fatherName">
+												Father Name
+											</Label>
+											<Input
+												id="fatherName"
+												value={formState.fatherName}
+												onChange={handleFormChange}
+												required
+											/>
+										</div>
 									</div>
 									<div className="grid md:grid-cols-2 gap-4">
+										<div className="flex flex-col gap-2">
+											<Label htmlFor="rollNumber">
+												Roll Number
+											</Label>
+											<Input
+												id="rollNumber"
+												value={formState.rollNumber}
+												onChange={handleFormChange}
+											/>
+										</div>
 										<div className="flex flex-col gap-2">
 											<Label htmlFor="studentEmail">
 												Student Email (Optional)
